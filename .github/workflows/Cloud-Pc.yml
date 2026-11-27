@@ -1,22 +1,18 @@
-name: Cloud PC
+name: Cloud PC 24H + Roblox Studio
 
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 8 * * *'
+    - cron: '0 */6 * * *'
 
 jobs:
   build:
     runs-on: windows-latest
-    timeout-minutes: 1440
+    timeout-minutes: 350
 
     steps:
-      - name: Create User KittyNyanCats
-        run: |
-          net user KittyNyanCats CuteCats1 /add
-          net localgroup Administrators KittyNyanCats /add
-          net localgroup "Remote Desktop Users" KittyNyanCats /add
-        shell: cmd
+      - name: Checkout
+        uses: actions/checkout@v3
 
       - name: Download AnyDesk
         run: |
@@ -29,21 +25,31 @@ jobs:
 
       - name: Set Password
         run: |
-          echo "CuteCats1" | & "C:\AnyDesk\AnyDesk.exe" --set-password
+          echo "AlwaysLoveCats" | & "C:\AnyDesk\AnyDesk.exe" --set-password
 
       - name: Get AnyDesk ID
         run: |
           Start-Sleep -Seconds 5
           & "C:\AnyDesk\AnyDesk.exe" --get-id
 
-      - name: Download Roblox Studio Launcher
+      - name: Download Roblox Studio Installer
         run: |
-          Invoke-WebRequest -Uri "https://setup.rbxcdn.com/RobloxStudioLauncherBeta.exe" -OutFile "RobloxStudioLauncher.exe"
+          Invoke-WebRequest -Uri "https://www.roblox.com/download/studio" -OutFile "RobloxStudioInstaller.exe"
 
-      - name: Install Roblox Studio
+      - name: Install Roblox Studio Silently
         run: |
-          Start-Process "RobloxStudioLauncher.exe"
-          Start-Sleep -Seconds 90
+          Start-Process "RobloxStudioInstaller.exe" -ArgumentList "-quiet" -Wait
+          Start-Sleep -Seconds 60
 
-      - name: Keep Alive — 24hr
+      - name: Verify Roblox Studio Installed
+        run: |
+          $studioPath = "$env:LOCALAPPDATA\Roblox\Versions"
+          if (Test-Path $studioPath) {
+            Write-Host "Roblox Studio installed successfully at $studioPath"
+            Get-ChildItem $studioPath
+          } else {
+            Write-Host "Roblox Studio path not found — may still be installing"
+          }
+
+      - name: Keep alive (5h 50min)
         run: Start-Sleep -Seconds 86400
