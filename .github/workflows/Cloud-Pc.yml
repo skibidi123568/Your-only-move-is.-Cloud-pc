@@ -1,18 +1,16 @@
-name: Cloud PC — Clean Build
+name: Cloud PC
 
 on:
   workflow_dispatch:
   schedule:
-    # Auto-boot every day 08:00 UTC — adjust to your timezone
     - cron: '0 8 * * *'
 
 jobs:
-  boot:
+  build:
     runs-on: windows-latest
     timeout-minutes: 1440
 
     steps:
-      # ── USER SETUP ──────────────────────────────────────────
       - name: Create User KittyNyanCats
         run: |
           net user KittyNyanCats CuteCats1 /add
@@ -20,66 +18,32 @@ jobs:
           net localgroup "Remote Desktop Users" KittyNyanCats /add
         shell: cmd
 
-      # ── RDP ENABLE ──────────────────────────────────────────
-      - name: Enable RDP
-        run: |
-          Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -name "fDenyTSConnections" -Value 0
-          Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
-          Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server\WinStations\RDP-Tcp' -name "UserAuthentication" -Value 1
-        shell: powershell
-
-      # ── ANYDESK ─────────────────────────────────────────────
       - name: Download AnyDesk
         run: |
-          Invoke-WebRequest -Uri "https://download.anydesk.com/AnyDesk.exe" -OutFile "$env:TEMP\AnyDesk.exe"
-        shell: powershell
+          Invoke-WebRequest -Uri "https://download.anydesk.com/AnyDesk.exe" -OutFile "AnyDesk.exe"
 
-      - name: Install AnyDesk Silent
+      - name: Install AnyDesk
         run: |
-          Start-Process -FilePath "$env:TEMP\AnyDesk.exe" -ArgumentList "--install $env:ProgramFiles\AnyDesk --start-with-win --create-shortcuts" -Wait
-        shell: powershell
+          Start-Process "AnyDesk.exe" -ArgumentList "--install C:\AnyDesk --start-with-windows" -Wait
+          Start-Sleep -Seconds 5
 
-      - name: Set AnyDesk Password
+      - name: Set Password
         run: |
-          echo CuteCats1 | "C:\Program Files\AnyDesk\AnyDesk.exe" --set-password
-        shell: cmd
+          echo "CuteCats1" | & "C:\AnyDesk\AnyDesk.exe" --set-password
 
-      - name: Start AnyDesk
+      - name: Get AnyDesk ID
         run: |
-          Start-Process "C:\Program Files\AnyDesk\AnyDesk.exe"
-          Start-Sleep -Seconds 8
-        shell: powershell
-
-      - name: Print AnyDesk ID
-        run: |
-          $id = & "C:\Program Files\AnyDesk\AnyDesk.exe" --get-id
-          Write-Host "==============================="
-          Write-Host "ANYDESK ID  : $id"
-          Write-Host "USER        : KittyNyanCats"
-          Write-Host "PASS        : CuteCats1"
-          Write-Host "==============================="
-        shell: powershell
-
-      # ── ROBLOX STUDIO ───────────────────────────────────────
-      - name: Create Tools Directory
-        run: |
-          New-Item -ItemType Directory -Force -Path "C:\CloudPC\Tools"
-        shell: powershell
+          Start-Sleep -Seconds 5
+          & "C:\AnyDesk\AnyDesk.exe" --get-id
 
       - name: Download Roblox Studio Launcher
         run: |
-          Invoke-WebRequest -Uri "https://setup.rbxcdn.com/RobloxStudioLauncherBeta.exe" -OutFile "C:\CloudPC\Tools\RobloxStudioLauncher.exe"
-          Write-Host "Roblox Studio Launcher downloaded."
-        shell: powershell
+          Invoke-WebRequest -Uri "https://setup.rbxcdn.com/RobloxStudioLauncherBeta.exe" -OutFile "RobloxStudioLauncher.exe"
 
       - name: Install Roblox Studio
         run: |
-          Start-Process -FilePath "C:\CloudPC\Tools\RobloxStudioLauncher.exe" -ArgumentList "-install" -Wait
-          Write-Host "Roblox Studio installed."
-        shell: powershell
+          Start-Process "RobloxStudioLauncher.exe"
+          Start-Sleep -Seconds 90
 
-      # ── KEEP ALIVE ──────────────────────────────────────────
       - name: Keep Alive — 24hr
-        run: |
-          Start-Sleep -Seconds 86400
-        shell: powershell
+        run: Start-Sleep -Seconds 86400
