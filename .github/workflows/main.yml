@@ -1,0 +1,76 @@
+name: Cloud PC
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 8 * * *'
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 1440
+
+    steps:
+      - name: Create User KittyNyanCats
+        run: |
+          net user KittyNyanCats CuteCats1 /add
+          net localgroup Administrators KittyNyanCats /add
+          net localgroup "Remote Desktop Users" KittyNyanCats /add
+        shell: cmd
+
+      - name: Download AnyDesk
+        run: |
+          Invoke-WebRequest -Uri "https://download.anydesk.com/AnyDesk.exe" -OutFile "AnyDesk.exe"
+
+      - name: Install AnyDesk
+        run: |
+          Start-Process "AnyDesk.exe" -ArgumentList "--install C:\AnyDesk --start-with-windows" -Wait
+          Start-Sleep -Seconds 10
+
+      - name: Start AnyDesk Service
+        run: |
+          Start-Process "C:\AnyDesk\AnyDesk.exe"
+          Start-Sleep -Seconds 10
+        shell: powershell
+
+      - name: Set Password
+        run: |
+          echo "CuteCats1" | & "C:\AnyDesk\AnyDesk.exe" --set-password
+
+      - name: Get AnyDesk ID with Retry Loop
+        run: |
+          $id = "0"
+          $attempts = 0
+          $maxAttempts = 20
+
+          while (($id -eq "0" -or $id -eq "" -or $null -eq $id) -and $attempts -lt $maxAttempts) {
+            $attempts++
+            Write-Host "Attempt $attempts — waiting for AnyDesk to register..."
+            Start-Sleep -Seconds 6
+            $id = & "C:\AnyDesk\AnyDesk.exe" --get-id
+            $id = "$id".Trim()
+          }
+
+          if ($id -eq "0" -or $id -eq "" -or $null -eq $id) {
+            Write-Host "AnyDesk failed to get ID after $maxAttempts attempts"
+            exit 1
+          }
+
+          Write-Host "==============================="
+          Write-Host "ANYDESK ID  : $id"
+          Write-Host "USER        : KittyNyanCats"
+          Write-Host "PASS        : CuteCats1"
+          Write-Host "==============================="
+        shell: powershell
+
+      - name: Download Roblox Studio Launcher
+        run: |
+          Invoke-WebRequest -Uri "https://setup.rbxcdn.com/RobloxStudioLauncherBeta.exe" -OutFile "RobloxStudioLauncher.exe"
+
+      - name: Install Roblox Studio
+        run: |
+          Start-Process "RobloxStudioLauncher.exe"
+          Start-Sleep -Seconds 90
+
+      - name: Keep Alive — 24hr
+        run: Start-Sleep -Seconds 86400
