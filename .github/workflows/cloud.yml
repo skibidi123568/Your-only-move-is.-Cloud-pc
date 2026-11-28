@@ -1,0 +1,246 @@
+name: Cloud PC 48H
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 */6 * * *'
+
+jobs:
+  session-1:
+    runs-on: windows-latest
+    timeout-minutes: 350
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+
+      - name: Download AnyDesk
+        run: |
+          Invoke-WebRequest -Uri "https://download.anydesk.com/AnyDesk.exe" -OutFile "AnyDesk.exe"
+
+      - name: Install AnyDesk
+        run: |
+          Start-Process "AnyDesk.exe" -ArgumentList "--install C:\AnyDesk --start-with-windows" -Wait
+          Start-Sleep -Seconds 5
+
+      - name: Set Password
+        run: |
+          echo "AlwaysLoveCats" | & "C:\AnyDesk\AnyDesk.exe" --set-password
+
+      - name: Get AnyDesk ID
+        run: |
+          Start-Sleep -Seconds 5
+          & "C:\AnyDesk\AnyDesk.exe" --get-id
+
+      - name: Keep alive session 1 (5h 50min)
+        run: Start-Sleep -Seconds 21000
+
+  session-2:
+    runs-on: windows-latest
+    needs: session-1
+    timeout-minutes: 350
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+
+      - name: Download AnyDesk
+        run: |
+          Invoke-WebRequest -Uri "https://download.anydesk.com/AnyDesk.exe" -OutFile "AnyDesk.exe"
+
+      - name: Install AnyDesk
+        run: |
+          Start-Process "AnyDesk.exe" -ArgumentList "--install C:\AnyDesk --start-with-windows" -Wait
+          Start-Sleep -Seconds 5
+
+      - name: Set Password
+        run: |
+          echo "AlwaysLoveCats" | & "C:\AnyDesk\AnyDesk.exe" --set-password
+
+      - name: Get AnyDesk ID
+        run: |
+          Start-Sleep -Seconds 5
+          & "C:\AnyDesk\AnyDesk.exe" --get-id
+
+      - name: Keep alive session 2 (5h 50min)
+        run: Start-Sleep -Seconds 21000
+
+  session-3:
+    runs-on: windows-latest
+    needs: session-2
+    timeout-minutes: 350
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+
+      - name: Download AnyDesk
+        run: |
+          Invoke-WebRequest -Uri "https://download.anydesk.com/AnyDesk.exe" -OutFile "AnyDesk.exe"
+
+      - name: Install AnyDesk
+        run: |
+          Start-Process "AnyDesk.exe" -ArgumentList "--install C:\AnyDesk --start-with-windows" -Wait
+          Start-Sleep -Seconds 5
+
+      - name: Set Password
+        run: |
+          echo "AlwaysLoveCats" | & "C:\AnyDesk\AnyDesk.exe" --set-password
+
+      - name: Get AnyDesk ID
+        run: |
+          Start-Sleep -Seconds 5
+          & "C:\AnyDesk\AnyDesk.exe" --get-id
+
+      - name: Keep alive session 3 (5h 50min)
+        run: Start-Sleep -Seconds 21000
+
+  session-4:
+    runs-on: windows-latest
+    needs: session-3
+    timeout-minutes: 350
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+
+      - name: Download AnyDesk
+        run: |
+          Invoke-WebRequest -Uri "https://download.anydesk.com/AnyDesk.exe" -OutFile "AnyDesk.exe"
+
+      - name: Install AnyDesk
+        run: |
+          Start-Process "AnyDesk.exe" -ArgumentList "--install C:\AnyDesk --start-with-windows" -Wait
+          Start-Sleep -Seconds 5
+
+      - name: Set Password
+        run: |
+          echo "AlwaysLoveCats" | & "C:\AnyDesk\AnyDesk.exe" --set-password
+
+      - name: Get AnyDesk ID
+        run: |
+          Start-Sleep -Seconds 5
+          & "C:\AnyDesk\AnyDesk.exe" --get-id
+
+      - name: Keep alive session 4 (5h 50min)
+        run: Start-Sleep -Seconds 21000
+
+  session-5:
+    runs-on: windows-latest
+    needs: session-4
+    timeout-minutes: 350
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+
+      - name: Download AnyDesk
+        run: |
+          Invoke-WebRequest -Uri "https://download.anydesk.com/AnyDesk.exe" -OutFile "AnyDesk.exe"
+
+      - name: Install AnyDesk
+        run: |
+          Start-Process "AnyDesk.exe" -ArgumentList "--install C:\AnyDesk --start-with-windows" -Wait
+          Start-Sleep -Seconds 5
+
+      - name: Set Password
+        run: |
+          echo "AlwaysLoveCats" | & "C:\AnyDesk\AnyDesk.exe" --set-password
+
+      - name: Get AnyDesk ID
+        run: |
+          Start-Sleep -Seconds 5
+          & "C:\AnyDesk\AnyDesk.exe" --get-id
+
+      - name: Keep alive session 5 (5h 50min)
+        run: Start-Sleep -Seconds 21000
+
+  session-6:
+    runs-on: windows-latest
+    needs: session-5
+    timeout-minutes: 350
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+
+      - name: Download AnyDesk
+        run: |
+          Invoke-WebRequest -Uri "https://download.anydesk.com/AnyDesk.exe" -OutFile "AnyDesk.exe"
+
+      - name: Install AnyDesk
+        run: |
+          Start-Process "AnyDesk.exe" -ArgumentList "--install C:\AnyDesk --start-with-windows" -Wait
+          Start-Sleep -Seconds 5
+
+      - name: Set Password
+        run: |
+          echo "AlwaysLoveCats" | & "C:\AnyDesk\AnyDesk.exe" --set-password
+
+      - name: Get AnyDesk ID
+        run: |
+          Start-Sleep -Seconds 5
+          & "C:\AnyDesk\AnyDesk.exe" --get-id
+
+      - name: Keep alive session 6 (5h 50min)
+        run: Start-Sleep -Seconds 21000
+
+  session-7:
+    runs-on: windows-latest
+    needs: session-6
+    timeout-minutes: 350
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+
+      - name: Download AnyDesk
+        run: |
+          Invoke-WebRequest -Uri "https://download.anydesk.com/AnyDesk.exe" -OutFile "AnyDesk.exe"
+
+      - name: Install AnyDesk
+        run: |
+          Start-Process "AnyDesk.exe" -ArgumentList "--install C:\AnyDesk --start-with-windows" -Wait
+          Start-Sleep -Seconds 5
+
+      - name: Set Password
+        run: |
+          echo "AlwaysLoveCats" | & "C:\AnyDesk\AnyDesk.exe" --set-password
+
+      - name: Get AnyDesk ID
+        run: |
+          Start-Sleep -Seconds 5
+          & "C:\AnyDesk\AnyDesk.exe" --get-id
+
+      - name: Keep alive session 7 (5h 50min)
+        run: Start-Sleep -Seconds 21000
+
+  session-8:
+    runs-on: windows-latest
+    needs: session-7
+    timeout-minutes: 350
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+
+      - name: Download AnyDesk
+        run: |
+          Invoke-WebRequest -Uri "https://download.anydesk.com/AnyDesk.exe" -OutFile "AnyDesk.exe"
+
+      - name: Install AnyDesk
+        run: |
+          Start-Process "AnyDesk.exe" -ArgumentList "--install C:\AnyDesk --start-with-windows" -Wait
+          Start-Sleep -Seconds 5
+
+      - name: Set Password
+        run: |
+          echo "AlwaysLoveCats" | & "C:\AnyDesk\AnyDesk.exe" --set-password
+
+      - name: Get AnyDesk ID
+        run: |
+          Start-Sleep -Seconds 5
+          & "C:\AnyDesk\AnyDesk.exe" --get-id
+
+      - name: Keep alive session 8 (5h 50min)
+        run: Start-Sleep -Seconds 21000
